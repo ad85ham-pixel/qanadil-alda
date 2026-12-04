@@ -39,6 +39,7 @@ h1{font-size:clamp(36px,7vw,52px);line-height:1.1;margin:0;font-weight:900;text-
 .btn.ghost{background:transparent;color:var(--sand);box-shadow:none;border:2px solid rgba(243,231,211,.4)}
 .btn.gold{background:var(--gold);color:#3a2604;box-shadow:0 5px 0 #b8832a}
 .btn:disabled{opacity:.45;cursor:default}
+.tg{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;max-width:420px;padding:12px 16px;border-radius:16px;background:rgba(42,171,238,.12);border:1px solid rgba(42,171,238,.45);color:var(--sand);text-decoration:none;font-weight:700;font-size:15px;line-height:1.5;text-align:start}.tg:hover,.tg:focus-visible{background:rgba(42,171,238,.22)}.tg b{color:#8fd3f7}
 .note{font-size:14px;color:var(--muted);margin:0}
 /* top bar */
 .bar{position:sticky;top:0;z-index:5;background:rgba(15,39,66,.94);backdrop-filter:blur(6px);color:var(--sand);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -186,6 +187,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
     <p class="err" id="rcErr" hidden>الرمز غير صحيح، تأكد منه وأعد كتابته.</p>
    </div>
   </details>
+  <a class="tg" href="https://t.me/adhamalzoubi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.4 11.8l11-4.3c.5-.2 1 .1.8.9l-1.9 8.8c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.5 4.1-2.8-.9c-.6-.2-.6-.6.1-.8z" fill="#fff"/></svg><span>شروح ومراجعات أكثر في قناة <b>أ. أدهم الزعبي</b> على تلجرام</span></a>
  </div>
 </section>
 
@@ -196,6 +198,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
   <div class="resume" id="resume" hidden></div>
   <div class="path" id="path"></div>
   <div class="codebox"><div><b>رمز المتابعة</b>: أربعة أرقام احفظها؛ تعيد إليك قناديلك المضيئة ونجومها على أي جهاز.</div><div class="coderow"><input class="code" id="code" readonly aria-label="رمز المتابعة"><button class="btn gold sm" id="copy" type="button">نسخ</button></div></div>
+  <a class="tg" href="https://t.me/adhamalzoubi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.4 11.8l11-4.3c.5-.2 1 .1.8.9l-1.9 8.8c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.5 4.1-2.8-.9c-.6-.2-.6-.6.1-.8z" fill="#fff"/></svg><span>تابع قناة <b>أ. أدهم الزعبي</b> على تلجرام لمزيد من الشروح</span></a>
   <div class="mapfoot"><button class="btn ghost" id="toCert" hidden>شهادتي</button><button class="btn ghost" id="changeName">تغيير الاسم</button></div>
  </div>
 </section>
@@ -237,7 +240,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 
 <script>
 {
-const S={c:'الفهم والاستيعاب',v:'الثروة اللغوية',t:'التذوق الفني',g:'السلامة اللغوية'};
+let S={c:'الفهم والاستيعاب',v:'الثروة اللغوية',t:'التذوق الفني',g:'السلامة اللغوية'};
+let FREE=false;
 const T=[
 {name:"آيات من سورة القصص",sk:["v","t","g"],qs:[
 {"t":"tip","s":"v","h":"قنديل الثروة","b":["المرادف: كلمة بالمعنى نفسه، والضد: عكس المعنى.","المعنى السياقي: يتغير معنى الكلمة بحسب الجملة التي ترد فيها."]},
@@ -385,10 +389,11 @@ const T=[
 ]}
 ];
 
+const N=T.length;
 
 const $=s=>document.querySelector(s);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='qanadil-g7-review-v1';
+const KEY='qanadil-g7-review-'+(FREE?'v2':'v1');
 let st={name:'',prog:{}};
 try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -408,16 +413,16 @@ const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l--
 
 /* map */
 const lanternSvg=(lit)=>`<svg viewBox="0 0 100 120" aria-hidden="true" style="${lit?'filter:drop-shadow(0 0 14px rgba(255,210,110,.75))':'filter:grayscale(1) brightness(.6)'}"><use href="#lan"/></svg>`;
-const ordinals=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const ordinals=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
 function renderMap(){
  const t=totals();
- $('#who').textContent='مرحبًا يا '+st.name;$('#pts').textContent=t.p;$('#lit').textContent=t.l+'/6';
- $('#toCert').hidden=t.l<6;
+ $('#who').textContent='مرحبًا يا '+st.name;$('#pts').textContent=t.p;$('#lit').textContent=t.l+'/'+N;
+ $('#toCert').hidden=t.l<N;
  renderResume();$('#code').value=makeCode();
  $('#path').innerHTML=T.map((tp,i)=>{
-  const pr=st.prog[i],open=i===0||st.prog[i-1];
+  const pr=st.prog[i],open=FREE||i===0||st.prog[i-1];
   const stars=pr?'★'.repeat(pr.stars)+'☆'.repeat(3-pr.stars):'';
-  return `<button class="stop ${open?'':'locked'}" data-i="${i}" ${open?'':'disabled'}>${lanternSvg(!!pr)}<div><div class="n">القنديل ${ordinals[i]}</div><h3>${esc(tp.name)}</h3><div class="chips">${tp.sk.map(k=>`<span class="chip">${S[k]}</span>`).join('')}</div>${pr?`<div class="stars" aria-label="${pr.stars} نجوم">${stars}</div>`:open?'':'<div class="lock">🔒 أنهِ القنديل السابق أولًا</div>'}</div></button>`}).join('');
+  return `<button class="stop ${open?'':'locked'}" data-i="${i}" ${open?'':'disabled'}>${lanternSvg(!!pr)}<div><div class="n">القنديل ${ordinals[i]}</div><h3>${esc(tp.name)}</h3><div class="chips">${(tp.tags||tp.sk.map(k=>S[k])).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>${pr?`<div class="stars" aria-label="${pr.stars} نجوم">${stars}</div>`:open?'':'<div class="lock">🔒 أنهِ القنديل السابق أولًا</div>'}</div></button>`}).join('');
 }
 function renderResume(){
  const r=$('#resume'),c=st.cur;
@@ -446,7 +451,7 @@ function renderQ(){
  if(!q){return finish()}
  saveCur(false);
  const c=$('#qCard');c.classList.toggle('tip',q.t==='tip');
- const head=`<span class="skill">${S[q.s]}</span>`;
+ const head=`<span class="skill">${q.src?esc(q.src):S[q.s]}</span>`;
  const nxt=`<div class="next"><button class="btn" id="nx" ${q.t==='tip'?'':'hidden'}>${q.t==='tip'?'فهمت، لنبدأ':'التالي'}</button></div>`;
  if(q.t==='tip'){c.innerHTML=`${head}<h3>💡 ${esc(q.h)}</h3><ul>${q.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${nxt}`}
  else if(q.t==='mcq'||q.t==='tf'){
@@ -502,7 +507,7 @@ function finish(){
  $('#rStats').innerHTML=`<span class="pill">نقاط القنديل <b>${cur.pts}</b></span><span class="pill">النسبة <b>${Math.round(r*100)}%</b></span>`;
  show('result');sparks(80);beep(true);
 }
-$('#toMap').addEventListener('click',()=>{renderMap();show(totals().l===6&&!st.certSeen?(st.certSeen=true,save(),renderCert(),'cert'):'map')});
+$('#toMap').addEventListener('click',()=>{renderMap();show(totals().l===N&&!st.certSeen?(st.certSeen=true,save(),renderCert(),'cert'):'map')});
 $('#again').addEventListener('click',()=>startTopic(cur.i));
 $('#quit').addEventListener('click',()=>{renderMap();show('map')});
 function renderCert(){const t=totals();$('#cName').textContent=st.name;$('#cPts').textContent=t.p;$('#cStars').textContent=t.s;sparks(120)}
@@ -513,11 +518,12 @@ $('#startForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm'
 const GN=+('g7'.replace(/\D/g,''))||0;
 const OFF=l=>{let o=0;for(let j=0;j<l;j++)o+=Math.pow(4,j);return o};
 function litList(){const a=[];for(let i=0;i<6;i++){if(!st.prog[i])break;a.push(Math.min(3,st.prog[i].stars||0))}return a}
-function makeCode(){const a=litList();let x=OFF(a.length);a.forEach((v,j)=>{x+=v*Math.pow(4,j)});return String((x*7+GN*1234)%10000).padStart(4,'0')}
+function makeCode(){if(FREE){let x=0;for(let i=0;i<N;i++){const p=st.prog[i];x+=(p?Math.max(1,Math.min(3,p.stars||0)):0)*Math.pow(4,i)}return String((x*7+GN*1234)%10000).padStart(4,'0')}const a=litList();let x=OFF(a.length);a.forEach((v,j)=>{x+=v*Math.pow(4,j)});return String((x*7+GN*1234)%10000).padStart(4,'0')}
 function readCode(str){
  const d=str.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
  if(d.length!==4)return null;
  let x=((+d-GN*1234)%10000+10000)%10000;x=(x*7143)%10000;
+ if(FREE){if(x>=Math.pow(4,N))return null;const a=[];for(let j=0;j<N;j++){a.push(x%4?x%4:-1);x=Math.floor(x/4)}return a}
  if(x>=OFF(7))return null;
  let l=0;while(l<6&&x>=OFF(l+1))l++;
  let r=x-OFF(l);const a=[];for(let j=0;j<l;j++){a.push(r%4);r=Math.floor(r/4)}
@@ -531,8 +537,8 @@ $('#rcGo').addEventListener('click',()=>{
  $('#rcErr').hidden=true;
  st.name=n;st.prog={};
  const R=[.3,.6,.8,.95];
- a.forEach((sv,i)=>{const base=T[i].qs.filter(q=>q.t!=='tip').length*10;st.prog[i]={pts:Math.round(base*R[sv]),stars:sv}});
- delete st.cur;st.certSeen=a.length===6;
+a.forEach((sv,i)=>{if(sv<0)return;const base=T[i].qs.filter(q=>q.t!=='tip').length*10;st.prog[i]={pts:Math.round(base*R[sv]),stars:sv}});
+ delete st.cur;st.certSeen=a.filter(v=>v>=0).length===N;
  save();renderMap();show('map');
 });
 $('#copy').addEventListener('click',()=>{const el=$('#code');el.select();let ok=false;try{navigator.clipboard.writeText(el.value).then(()=>{$('#copy').textContent='تم النسخ ✓'},()=>{});ok=true}catch(e){}if(!ok){try{document.execCommand('copy');$('#copy').textContent='تم النسخ ✓'}catch(e){}}setTimeout(()=>{$('#copy').textContent='نسخ'},2000)});
