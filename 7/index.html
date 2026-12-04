@@ -40,6 +40,7 @@ h1{font-size:clamp(36px,7vw,52px);line-height:1.1;margin:0;font-weight:900;text-
 .btn.gold{background:var(--gold);color:#3a2604;box-shadow:0 5px 0 #b8832a}
 .btn:disabled{opacity:.45;cursor:default}
 .tg{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;max-width:420px;padding:12px 16px;border-radius:16px;background:rgba(42,171,238,.12);border:1px solid rgba(42,171,238,.45);color:var(--sand);text-decoration:none;font-weight:700;font-size:15px;line-height:1.5;text-align:start}.tg:hover,.tg:focus-visible{background:rgba(42,171,238,.22)}.tg b{color:#8fd3f7}
+.backg{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(243,231,211,.1);border:1px solid rgba(243,231,211,.3);color:var(--sand);text-decoration:none;font-weight:700;font-size:14px}.backg:hover,.backg:focus-visible{background:rgba(243,231,211,.2)}.backg.sm{margin:0;padding:7px 9px}
 .note{font-size:14px;color:var(--muted);margin:0}
 /* top bar */
 .bar{position:sticky;top:0;z-index:5;background:rgba(15,39,66,.94);backdrop-filter:blur(6px);color:var(--sand);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -63,7 +64,10 @@ h1{font-size:clamp(36px,7vw,52px);line-height:1.1;margin:0;font-weight:900;text-
 .chip{font-size:13px;background:rgba(255,255,255,.1);border-radius:999px;padding:1px 10px;white-space:nowrap}
 .stars{color:var(--glow);font-size:18px;letter-spacing:2px;margin-top:2px}
 .stop.locked{opacity:.55}
-.stop.locked .lock{font-size:14px;color:#c4d0de}
+.stop.rec{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,184,75,.35)}
+.nextchip{display:inline-block;font-size:12px;background:var(--gold);color:var(--night);border-radius:999px;padding:0 9px;margin-inline-start:6px;font-weight:800}
+.seqnote{font-size:14px;color:var(--glow);background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.35);border-radius:12px;padding:8px 12px;margin:10px auto 0;max-width:460px;line-height:1.7}
+.stop .lock{font-size:14px;color:#c4d0de}
 .resume{background:var(--sand);color:var(--ink);border-radius:18px;padding:14px 16px;margin:0 auto 18px;max-width:560px;display:grid;gap:10px;border:2px solid var(--gold)}
 .resume p{margin:0;font-weight:700}
 .resume .acts{justify-content:flex-start}
@@ -160,6 +164,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 
 <section id="home" class="screen on">
  <div class="wrap">
+  <a class="backg" href="https://ad85ham-pixel.github.io/qanadil-alda/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل الصفوف</span></a>
   <div class="hero">
    <svg viewBox="0 0 300 250" role="img" aria-label="قنديل مضيء فوق كثبان رملية">
     <circle cx="150" cy="105" r="95" fill="#ffd77a" opacity=".12"/>
@@ -177,7 +182,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
    <label for="nm">ما اسمك أيها البطل؟</label>
    <input id="nm" autocomplete="off" maxlength="30" placeholder="اكتب اسمك هنا">
    <button class="btn" type="submit">ابدأ المغامرة</button>
-   <p class="note">أضئ ستة قناديل، قنديلًا لكل موضوع. كل إجابة صحيحة تزيد نور قنديلك.</p>
+   <p class="note">أضئ ستة قناديل بالترتيب، قنديلًا لكل موضوع. كل إجابة صحيحة تزيد نور قنديلك.</p>
   </form>
   <details class="restore" id="restoreBox"><summary>عندي رمز متابعة</summary>
    <div class="card">
@@ -192,9 +197,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 </section>
 
 <section id="map" class="screen">
- <div class="bar"><div class="wrap"><span class="who" id="who"></span><span class="pill">النقاط <b id="pts">0</b></span><span class="pill">القناديل <b id="lit">0/6</b></span></div></div>
+ <div class="bar"><div class="wrap"><a class="backg sm" href="https://ad85ham-pixel.github.io/qanadil-alda/" aria-label="العودة إلى كل الصفوف" title="كل الصفوف"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></a><span class="who" id="who"></span><span class="pill">النقاط <b id="pts">0</b></span><span class="pill">القناديل <b id="lit">0/6</b></span></div></div>
  <div class="wrap">
-  <div class="maphead"><h2>درب القناديل</h2><p>أنهِ كل قنديل ليُفتح لك القنديل الذي بعده.</p></div>
+  <div class="maphead"><h2>درب القناديل</h2><p>القناديل كلها مفتوحة للإجابة.</p><p class="seqnote">💡 أضئ القناديل بالترتيب من الأول إلى الأخير؛ فالمعلومات متسلسلة يبني بعضها على بعض.</p></div>
   <div class="resume" id="resume" hidden></div>
   <div class="path" id="path"></div>
   <div class="codebox"><div><b>رمز المتابعة</b>: أربعة أرقام احفظها؛ تعيد إليك قناديلك المضيئة ونجومها على أي جهاز.</div><div class="coderow"><input class="code" id="code" readonly aria-label="رمز المتابعة"><button class="btn gold sm" id="copy" type="button">نسخ</button></div></div>
@@ -420,9 +425,9 @@ function renderMap(){
  $('#toCert').hidden=t.l<N;
  renderResume();$('#code').value=makeCode();
  $('#path').innerHTML=T.map((tp,i)=>{
-  const pr=st.prog[i],open=FREE||i===0||st.prog[i-1];
+  const pr=st.prog[i],open=true,nx=T.findIndex((_,j)=>!st.prog[j]),rec=!pr&&i===nx,early=!pr&&nx>=0&&i>nx;
   const stars=pr?'★'.repeat(pr.stars)+'☆'.repeat(3-pr.stars):'';
-  return `<button class="stop ${open?'':'locked'}" data-i="${i}" ${open?'':'disabled'}>${lanternSvg(!!pr)}<div><div class="n">القنديل ${ordinals[i]}</div><h3>${esc(tp.name)}</h3><div class="chips">${(tp.tags||tp.sk.map(k=>S[k])).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>${pr?`<div class="stars" aria-label="${pr.stars} نجوم">${stars}</div>`:open?'':'<div class="lock">🔒 أنهِ القنديل السابق أولًا</div>'}</div></button>`}).join('');
+  return `<button class="stop ${rec?'rec':''}" data-i="${i}" ${open?'':'disabled'}>${lanternSvg(!!pr)}<div><div class="n">القنديل ${ordinals[i]}${rec?' <span class="nextchip">التالي بالترتيب</span>':''}</div><h3>${esc(tp.name)}</h3><div class="chips">${(tp.tags||tp.sk.map(k=>S[k])).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>${pr?`<div class="stars" aria-label="${pr.stars} نجوم">${stars}</div>`:early?'<div class="lock">يُفضّل أن تُضيء ما قبله أولًا</div>':''}</div></button>`}).join('');
 }
 function renderResume(){
  const r=$('#resume'),c=st.cur;
@@ -518,13 +523,13 @@ $('#startForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm'
 const GN=+('g7'.replace(/\D/g,''))||0;
 const OFF=l=>{let o=0;for(let j=0;j<l;j++)o+=Math.pow(4,j);return o};
 function litList(){const a=[];for(let i=0;i<6;i++){if(!st.prog[i])break;a.push(Math.min(3,st.prog[i].stars||0))}return a}
-function makeCode(){if(FREE){let x=0;for(let i=0;i<N;i++){const p=st.prog[i];x+=(p?Math.max(1,Math.min(3,p.stars||0)):0)*Math.pow(4,i)}return String((x*7+GN*1234)%10000).padStart(4,'0')}const a=litList();let x=OFF(a.length);a.forEach((v,j)=>{x+=v*Math.pow(4,j)});return String((x*7+GN*1234)%10000).padStart(4,'0')}
+function makeCode(){if(FREE){let x=0;for(let i=0;i<N;i++){const p=st.prog[i];x+=(p?Math.max(1,Math.min(3,p.stars||0)):0)*Math.pow(4,i)}return String((x*7+GN*1234)%10000).padStart(4,'0')}const a=litList();if(Object.keys(st.prog).length>a.length){let x=OFF(7);for(let i=0;i<N;i++){const p=st.prog[i];x+=(p?Math.max(1,Math.min(3,p.stars||0)):0)*Math.pow(4,i)}return String((x*7+GN*1234)%10000).padStart(4,'0')}let x=OFF(a.length);a.forEach((v,j)=>{x+=v*Math.pow(4,j)});return String((x*7+GN*1234)%10000).padStart(4,'0')}
 function readCode(str){
  const d=str.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
  if(d.length!==4)return null;
  let x=((+d-GN*1234)%10000+10000)%10000;x=(x*7143)%10000;
  if(FREE){if(x>=Math.pow(4,N))return null;const a=[];for(let j=0;j<N;j++){a.push(x%4?x%4:-1);x=Math.floor(x/4)}return a}
- if(x>=OFF(7))return null;
+ if(x>=OFF(7)){x-=OFF(7);if(x>=Math.pow(4,N))return null;const a=[];for(let j=0;j<N;j++){a.push(x%4?x%4:-1);x=Math.floor(x/4)}return a}
  let l=0;while(l<6&&x>=OFF(l+1))l++;
  let r=x-OFF(l);const a=[];for(let j=0;j<l;j++){a.push(r%4);r=Math.floor(r/4)}
  return a;
