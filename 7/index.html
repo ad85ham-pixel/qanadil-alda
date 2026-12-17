@@ -204,7 +204,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
   <div class="path" id="path"></div>
   <div class="codebox"><div><b>رمز المتابعة</b>: ستة أرقام احفظها؛ تعيد إليك قناديلك المضيئة ونجومها على أي جهاز.</div><div class="coderow"><input class="code" id="code" readonly aria-label="رمز المتابعة"><button class="btn gold sm" id="copy" type="button">نسخ</button></div></div>
   <a class="tg" href="https://t.me/adhamalzoubi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.4 11.8l11-4.3c.5-.2 1 .1.8.9l-1.9 8.8c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.5 4.1-2.8-.9c-.6-.2-.6-.6.1-.8z" fill="#fff"/></svg><span>تابع قناة <b>أ. أدهم الزعبي</b> على تلجرام لمزيد من الشروح</span></a>
-  <div class="mapfoot"><button class="btn ghost" id="toCert" hidden>شهادتي</button><button class="btn ghost" id="toRestore">عندي رمز متابعة</button><button class="btn ghost" id="changeName">تغيير الاسم</button></div>
+  <div class="mapfoot"><button class="btn ghost" id="toCert" hidden>شهادتي</button><button class="btn ghost" id="toRestore">عندي رمز متابعة</button><button class="btn ghost" id="changeName">تغيير الاسم</button><button class="btn ghost" id="resetAll">ابدأ من جديد</button></div>
  </div>
 </section>
 
@@ -559,6 +559,7 @@ function doRestore(){
 $('#rcGo').addEventListener('click',doRestore);
 $('#rc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doRestore()}});
 $('#rc').addEventListener('input',()=>{$('#rcErr').hidden=true});
+$('#resetAll').addEventListener('click',()=>{if(!confirm('سيُحذف تقدّمك كله: القناديل والنجوم والنقاط. هل تريد البدء من جديد؟'))return;st.prog={};delete st.cur;st.certSeen=false;save();renderMap();show('map')});
 $('#toRestore').addEventListener('click',()=>{$('#nm').value=st.name;show('home');$('#restoreBox').open=true;$('#rc').focus()});
 $('#copy').addEventListener('click',()=>{const el=$('#code');el.select();let ok=false;try{navigator.clipboard.writeText(el.value).then(()=>{$('#copy').textContent='تم النسخ ✓'},()=>{});ok=true}catch(e){}if(!ok){try{document.execCommand('copy');$('#copy').textContent='تم النسخ ✓'}catch(e){}}setTimeout(()=>{$('#copy').textContent='نسخ'},2000)});
 if(st.name){$('#nm').value=st.name;renderMap();show('map')}
